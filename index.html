@@ -2,299 +2,383 @@
 <html lang="de">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Tyler und die 12 Monate – REWE Schulung</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#CC071E" />
+  <title>Monate &amp; Tage sicher beherrschen – REWE Schulung</title>
   <style>
     :root {
-      --rewe-red: #CC071E;
-      --rewe-red-dark: #A30517;
-      --rewe-red-light: #FFF0F2;
+      --red: #CC071E;
+      --red-dark: #9E0517;
+      --red-soft: #FDECEE;
       --bg: #F4F5F7;
-      --card: #FFFFFF;
-      --text: #1A1A1A;
-      --muted: #595959;
-      --border: #E0E2E6;
-      --ok-bg: #E8F5E9;
-      --ok-text: #1B5E20;
-      --ok-border: #81C784;
-      --err-bg: #FFEBEE;
-      --err-text: #B71C1C;
-      --err-border: #E57373;
-      --info-bg: #E3F2FD;
-      --info-text: #0D47A1;
-      --info-border: #64B5F6;
-      --radius: 14px;
-      --shadow: 0 2px 10px rgba(0, 0, 0, 0.06);
+      --surface: #FFFFFF;
+      --text: #1F2328;
+      --muted: #5E6470;
+      --line: #E3E5E9;
+      --ok: #1E7B34;
+      --ok-soft: #E9F6EC;
+      --ok-line: #9ED3AA;
+      --err: #B3261E;
+      --err-soft: #FDECEC;
+      --err-line: #F2A7A2;
+      --blue: #1D5FB4;
+      --blue-soft: #EAF2FC;
+      --amber: #8A5A00;
+      --amber-soft: #FFF6E0;
+      --radius: 16px;
+      --radius-sm: 10px;
+      --shadow: 0 1px 2px rgba(16, 24, 40, 0.04), 0 4px 16px rgba(16, 24, 40, 0.06);
     }
 
-    * {
-      box-sizing: border-box;
-      -webkit-tap-highlight-color: transparent;
-    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    [hidden] { display: none !important; }
 
     body {
       margin: 0;
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
       background: var(--bg);
       color: var(--text);
-      line-height: 1.5;
-      padding-bottom: 48px;
+      line-height: 1.55;
+      font-size: 16px;
     }
 
-    /* REWE-Schulungs-Header */
+    button { font: inherit; color: inherit; }
+    button:focus-visible, a:focus-visible, input:focus-visible {
+      outline: 3px solid #1D5FB4;
+      outline-offset: 2px;
+    }
+
+    /* ---------- Header ---------- */
     .topbar {
-      background: var(--rewe-red);
-      color: #FFFFFF;
       position: sticky;
       top: 0;
-      z-index: 100;
-      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+      z-index: 50;
+      background: var(--red);
+      color: #FFFFFF;
+      box-shadow: 0 2px 12px rgba(0, 0, 0, 0.18);
     }
 
     .topbar-inner {
-      max-width: 780px;
+      max-width: 1120px;
       margin: 0 auto;
-      padding: 12px 16px;
+      padding: 12px 20px;
       display: flex;
       align-items: center;
-      justify-content: space-between;
-      gap: 10px;
+      gap: 14px;
     }
 
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      min-width: 0;
-    }
-
-    .rewe-badge {
+    .logo {
       background: #FFFFFF;
-      color: var(--rewe-red);
+      color: var(--red);
       font-weight: 900;
-      font-size: 0.9rem;
+      font-size: 1.05rem;
       letter-spacing: 0.5px;
-      padding: 5px 9px;
-      border-radius: 6px;
+      padding: 6px 10px;
+      border-radius: 8px;
       flex-shrink: 0;
     }
 
-    .brand-title {
+    .title-block { min-width: 0; flex: 1; }
+
+    .eyebrow-light {
+      font-size: 0.72rem;
       font-weight: 700;
-      font-size: 1rem;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      opacity: 0.85;
+    }
+
+    .course-title {
+      font-weight: 800;
+      font-size: 1.05rem;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
     }
 
-    .header-actions {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      flex-shrink: 0;
-    }
+    .header-actions { display: flex; gap: 8px; flex-shrink: 0; }
 
-    .share-btn {
-      background: rgba(255, 255, 255, 0.16);
-      color: #FFFFFF;
-      border: 1.5px solid rgba(255, 255, 255, 0.75);
+    .icon-btn {
+      height: 36px;
+      min-width: 36px;
+      padding: 0 12px;
       border-radius: 999px;
-      padding: 6px 12px;
-      font-size: 0.85rem;
+      border: 1.5px solid rgba(255, 255, 255, 0.7);
+      background: rgba(255, 255, 255, 0.12);
+      color: #FFFFFF;
       font-weight: 700;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-    }
-
-    .share-btn:active {
-      background: rgba(255, 255, 255, 0.3);
-    }
-
-    /* Fragezeichen oben rechts */
-    .help-btn {
-      width: 34px;
-      height: 34px;
-      border-radius: 50%;
-      background: #FFFFFF;
-      color: var(--rewe-red);
-      font-weight: 900;
-      font-size: 1.15rem;
+      font-size: 0.88rem;
       display: inline-flex;
       align-items: center;
       justify-content: center;
+      gap: 6px;
+      cursor: pointer;
       text-decoration: none;
-      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
-      flex-shrink: 0;
     }
 
-    .help-btn:active {
-      transform: scale(0.95);
+    .icon-btn:hover { background: rgba(255, 255, 255, 0.22); }
+
+    .icon-btn.solid {
+      background: #FFFFFF;
+      color: var(--red);
+      border-color: #FFFFFF;
+      padding: 0;
+      font-size: 1.1rem;
+      font-weight: 900;
     }
 
-    /* Fortschrittsbalken */
-    .progress-wrap {
-      background: var(--rewe-red-dark);
-      padding: 0 16px 10px;
-    }
-
-    .progress-inner {
-      max-width: 780px;
-      margin: 0 auto;
-    }
-
-    .progress-meta {
-      display: flex;
-      justify-content: space-between;
-      font-size: 0.78rem;
-      color: rgba(255, 255, 255, 0.92);
-      margin-bottom: 5px;
-      font-weight: 600;
-    }
-
-    .progress-track {
-      height: 8px;
-      background: rgba(255, 255, 255, 0.25);
-      border-radius: 999px;
-      overflow: hidden;
-    }
-
+    .progress-track { height: 4px; background: var(--red-dark); }
     .progress-fill {
       height: 100%;
-      width: 20%;
+      width: 0;
       background: #FFFFFF;
-      border-radius: 999px;
-      transition: width 0.25s ease;
+      transition: width 0.3s ease;
     }
 
-    /* Hauptbereich */
-    .container {
-      max-width: 780px;
-      margin: 16px auto 0;
-      padding: 0 14px;
+    /* ---------- Layout ---------- */
+    .layout {
+      max-width: 1120px;
+      margin: 24px auto 64px;
+      padding: 0 20px;
+      display: grid;
+      grid-template-columns: 270px 1fr;
+      gap: 24px;
+      align-items: start;
     }
 
-    /* Modul-Navigation */
-    .stepper {
+    .sidebar {
+      position: sticky;
+      top: 96px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 18px;
+    }
+
+    .sidebar-head {
+      font-size: 0.75rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      color: var(--muted);
+      margin-bottom: 10px;
+    }
+
+    .module-nav { display: flex; flex-direction: column; gap: 4px; }
+
+    .nav-item {
       display: flex;
-      gap: 8px;
-      overflow-x: auto;
-      padding-bottom: 6px;
-      margin-bottom: 14px;
-      scrollbar-width: none;
-    }
-
-    .stepper::-webkit-scrollbar {
-      display: none;
-    }
-
-    .step-pill {
-      border: 1px solid var(--border);
-      background: var(--card);
-      color: var(--text);
-      padding: 8px 13px;
-      border-radius: 999px;
-      font-size: 0.85rem;
-      font-weight: 700;
-      white-space: nowrap;
+      align-items: center;
+      gap: 12px;
+      width: 100%;
+      text-align: left;
+      background: transparent;
+      border: 0;
+      border-radius: 12px;
+      padding: 10px;
       cursor: pointer;
     }
 
-    .step-pill.active {
-      background: var(--rewe-red);
-      color: #FFFFFF;
-      border-color: var(--rewe-red);
-    }
+    .nav-item:hover { background: #F6F7F9; }
 
-    .step-pill.done {
-      border-color: var(--ok-border);
-      background: var(--ok-bg);
-      color: var(--ok-text);
-    }
-
-    .step-pill.active.done {
-      background: var(--rewe-red);
-      color: #FFFFFF;
-      border-color: var(--rewe-red);
-    }
-
-    /* Karten */
-    .card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 18px;
-      box-shadow: var(--shadow);
-      margin-bottom: 14px;
-    }
-
-    .module-tag {
-      display: inline-block;
-      background: var(--rewe-red-light);
-      color: var(--rewe-red);
+    .nav-num {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      border: 2px solid var(--line);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
       font-weight: 800;
-      font-size: 0.78rem;
+      font-size: 0.85rem;
+      flex-shrink: 0;
+      color: var(--muted);
+      background: #FFFFFF;
+    }
+
+    .nav-text { display: flex; flex-direction: column; min-width: 0; }
+    .nav-title { font-weight: 700; font-size: 0.93rem; }
+    .nav-sub { font-size: 0.78rem; color: var(--muted); }
+
+    .nav-item.done .nav-num {
+      background: var(--ok);
+      border-color: var(--ok);
+      color: #FFFFFF;
+    }
+
+    .nav-item.active { background: var(--red-soft); }
+    .nav-item.active .nav-num {
+      background: var(--red);
+      border-color: var(--red);
+      color: #FFFFFF;
+    }
+    .nav-item.active .nav-title { color: var(--red); }
+
+    .course-facts {
+      margin-top: 16px;
+      padding-top: 14px;
+      border-top: 1px solid var(--line);
+      display: grid;
+      gap: 8px;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    .course-facts strong { color: var(--text); }
+
+    /* ---------- Content ---------- */
+    .panel { display: none; }
+    .panel.active { display: block; animation: fade 0.25s ease; }
+
+    @keyframes fade {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: none; }
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 24px;
+      margin-bottom: 16px;
+    }
+
+    .eyebrow {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 800;
       text-transform: uppercase;
-      letter-spacing: 0.4px;
-      padding: 4px 10px;
-      border-radius: 6px;
-      margin-bottom: 8px;
+      letter-spacing: 0.8px;
+      color: var(--red);
+      margin-bottom: 6px;
     }
 
-    h1, h2, h3 {
-      margin: 0 0 10px;
-      line-height: 1.25;
+    h1, h2, h3 { margin: 0 0 10px; line-height: 1.25; }
+    h1 { font-size: 1.6rem; }
+    h2 { font-size: 1.3rem; }
+    h3 { font-size: 1.05rem; }
+    p { margin: 0 0 12px; }
+    .lead { font-size: 1.02rem; color: #3A3F47; }
+    .muted { color: var(--muted); }
+
+    .hero {
+      background: linear-gradient(135deg, var(--red) 0%, #A8061A 100%);
+      color: #FFFFFF;
+      border: 0;
+      position: relative;
+      overflow: hidden;
     }
 
-    h1 {
-      font-size: 1.35rem;
+    .hero::after {
+      content: "";
+      position: absolute;
+      right: -60px;
+      top: -60px;
+      width: 220px;
+      height: 220px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.08);
     }
 
-    h2 {
-      font-size: 1.15rem;
+    .hero .eyebrow { color: #FFFFFF; opacity: 0.85; }
+    .hero .lead { color: rgba(255, 255, 255, 0.92); }
+
+    .hero-meta { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      padding: 5px 11px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 700;
     }
 
-    p {
-      margin: 0 0 12px;
+    .objectives {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: grid;
+      gap: 10px;
     }
+
+    .objectives li { display: flex; gap: 10px; align-items: flex-start; }
+
+    .check-dot {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: var(--red-soft);
+      color: var(--red);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 900;
+      font-size: 0.8rem;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin: 16px 0;
+    }
+
+    .stat {
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 14px;
+      background: #FAFBFC;
+    }
+
+    .stat-value { font-size: 1.6rem; font-weight: 900; line-height: 1.1; }
+    .stat-label { font-size: 0.82rem; color: var(--muted); font-weight: 600; }
+    .stat.s31 .stat-value { color: var(--ok); }
+    .stat.s30 .stat-value { color: var(--blue); }
+    .stat.sfeb .stat-value { color: var(--amber); }
 
     .callout {
-      border-left: 4px solid var(--rewe-red);
-      background: var(--rewe-red-light);
-      padding: 12px 14px;
-      border-radius: 0 10px 10px 0;
-      margin: 12px 0;
+      border-radius: 12px;
+      padding: 14px 16px;
+      margin: 14px 0;
       font-size: 0.95rem;
-    }
-
-    .callout.info {
-      border-left-color: #1976D2;
-      background: var(--info-bg);
-      color: var(--info-text);
-    }
-
-    .callout.warn {
-      border-left-color: #E65100;
-      background: #FFF3E0;
-      color: #7F2B00;
-    }
-
-    /* Schalterleiste */
-    .toolbar {
+      border: 1px solid transparent;
       display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      align-items: center;
-      margin-bottom: 14px;
+      gap: 12px;
     }
 
+    .callout-icon {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 900;
+      flex-shrink: 0;
+      font-size: 0.9rem;
+    }
+
+    .callout.brand { background: var(--red-soft); border-color: #F6C3C9; }
+    .callout.brand .callout-icon { background: var(--red); color: #FFFFFF; }
+    .callout.info { background: var(--blue-soft); border-color: #C4DAF5; }
+    .callout.info .callout-icon { background: var(--blue); color: #FFFFFF; }
+    .callout.warn { background: var(--amber-soft); border-color: #F2D9A0; }
+    .callout.warn .callout-icon { background: #C98A00; color: #FFFFFF; }
+
+    /* ---------- Buttons ---------- */
     .btn {
-      border: 1px solid var(--border);
-      background: var(--card);
-      color: var(--text);
-      padding: 10px 15px;
-      border-radius: 10px;
+      border: 1.5px solid var(--line);
+      background: var(--surface);
+      padding: 10px 16px;
+      border-radius: var(--radius-sm);
       font-size: 0.92rem;
       font-weight: 700;
       cursor: pointer;
@@ -302,308 +386,441 @@
       align-items: center;
       justify-content: center;
       gap: 6px;
+      transition: background 0.15s, border-color 0.15s;
     }
 
-    .btn:active {
-      transform: scale(0.98);
-    }
+    .btn:hover { border-color: #C9CDD3; background: #F8F9FA; }
+    .btn:active { transform: scale(0.98); }
 
-    .btn-primary {
-      background: var(--rewe-red);
+    .btn-primary { background: var(--red); border-color: var(--red); color: #FFFFFF; }
+    .btn-primary:hover { background: var(--red-dark); border-color: var(--red-dark); }
+
+    .btn-ghost-red { color: var(--red); border-color: var(--red); }
+    .btn-ghost-red:hover { background: var(--red-soft); border-color: var(--red); }
+
+    .toggle[aria-pressed="true"] {
+      background: var(--text);
+      border-color: var(--text);
       color: #FFFFFF;
-      border-color: var(--rewe-red);
     }
 
-    .btn-primary:hover {
-      background: var(--rewe-red-dark);
+    .toolbar { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0; }
+
+    .panel-nav {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: 4px;
     }
 
-    .btn-outline-red {
-      background: #FFFFFF;
-      color: var(--rewe-red);
-      border-color: var(--rewe-red);
-    }
-
-    /* Monats-Raster */
-    .months-grid {
+    /* ---------- Monats-Raster ---------- */
+    .month-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
       gap: 10px;
     }
 
     .month-tile {
-      border: 1.5px solid var(--border);
+      border: 1.5px solid var(--line);
       border-radius: 12px;
       padding: 12px;
-      background: #FAFAFB;
-      cursor: pointer;
-      transition: border-color 0.15s, transform 0.15s;
-    }
-
-    .month-tile:hover {
-      border-color: var(--rewe-red);
-    }
-
-    .month-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 4px;
-    }
-
-    .month-num {
-      background: var(--rewe-red);
-      color: #FFFFFF;
-      font-weight: 800;
-      font-size: 0.78rem;
-      padding: 2px 8px;
-      border-radius: 999px;
-    }
-
-    .month-days-badge {
-      font-size: 0.78rem;
-      font-weight: 700;
-      padding: 2px 7px;
-      border-radius: 6px;
-      background: #ECEFF1;
-      color: #263238;
-    }
-
-    .days-31 {
-      background: #E8F5E9;
-      color: #1B5E20;
-    }
-
-    .days-30 {
-      background: #E3F2FD;
-      color: #0D47A1;
-    }
-
-    .days-feb {
-      background: #FFF8E1;
-      color: #8D6E00;
-    }
-
-    .month-name {
-      font-size: 1.05rem;
-      font-weight: 800;
-      margin-top: 4px;
-    }
-
-    .month-hint {
-      font-size: 0.78rem;
-      color: var(--muted);
-      margin-top: 3px;
-    }
-
-    .hidden-val {
-      background: #E0E2E6;
-      color: transparent;
-      border-radius: 4px;
-      user-select: none;
-    }
-
-    /* Knöchel-Regel */
-    .knuckle-wrap {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));
-      gap: 8px;
-      margin: 12px 0;
-    }
-
-    .knuckle-spot {
-      border: 1.5px solid var(--border);
-      border-radius: 12px;
-      padding: 10px 8px;
-      text-align: center;
       background: #FFFFFF;
       cursor: pointer;
+      text-align: left;
+      transition: border-color 0.15s, box-shadow 0.15s;
     }
 
-    .knuckle-spot.active-spot {
-      border-color: var(--rewe-red);
-      background: var(--rewe-red-light);
-    }
+    .month-tile:hover { border-color: var(--red); box-shadow: 0 2px 10px rgba(204, 7, 30, 0.1); }
 
-    .spot-shape {
-      font-size: 0.75rem;
-      font-weight: 800;
-      text-transform: uppercase;
-      padding: 2px 7px;
+    .tile-top { display: flex; justify-content: space-between; align-items: center; }
+
+    .tile-num {
+      font-weight: 900;
+      font-size: 0.8rem;
+      background: var(--red);
+      color: #FFFFFF;
+      padding: 2px 9px;
       border-radius: 999px;
-      display: inline-block;
-      margin-bottom: 4px;
     }
 
-    .spot-knoechel {
-      background: #FFCDD2;
-      color: #8E0000;
-    }
-
-    .spot-delle {
-      background: #BBDEFB;
-      color: #0D47A1;
-    }
-
-    .spot-month {
+    .tile-days {
+      font-size: 0.78rem;
       font-weight: 800;
-      font-size: 0.92rem;
+      padding: 2px 8px;
+      border-radius: 6px;
     }
 
-    .spot-days {
+    .d31 { background: var(--ok-soft); color: var(--ok); }
+    .d30 { background: var(--blue-soft); color: var(--blue); }
+    .dfeb { background: var(--amber-soft); color: var(--amber); }
+
+    .tile-name { font-size: 1.05rem; font-weight: 800; margin-top: 8px; }
+    .tile-hint { font-size: 0.78rem; color: var(--muted); }
+
+    .masked { background: #E3E5E9 !important; color: transparent !important; user-select: none; }
+
+    /* ---------- Knöchel-Visual ---------- */
+    .hands {
+      display: flex;
+      justify-content: center;
+      gap: 18px;
+      margin: 18px 0 8px;
+      padding: 22px 12px 12px;
+      background: #FAFBFC;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+    }
+
+    .hand { flex: 1; max-width: 300px; }
+
+    .hand-row {
+      display: flex;
+      align-items: flex-end;
+      gap: 3px;
+      height: 92px;
+    }
+
+    .slot {
+      flex: 1;
+      min-width: 0;
+      border: 0;
+      padding: 0;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-start;
+      align-items: center;
+      font-size: 0.72rem;
+      font-weight: 800;
+      transition: transform 0.15s, background 0.15s;
+    }
+
+    .slot.knuckle {
+      flex: 1.35;
+      height: 78px;
+      border-radius: 22px 22px 8px 8px;
+      background: #F3C5B3;
+      color: #6B2A15;
+      padding-top: 10px;
+    }
+
+    .slot.dip {
+      height: 46px;
+      border-radius: 6px 6px 8px 8px;
+      background: #E9B39F;
+      color: #6B2A15;
+      padding-top: 8px;
+    }
+
+    .slot.unused { cursor: default; opacity: 0.45; }
+
+    .slot.on {
+      background: var(--red);
+      color: #FFFFFF;
+      transform: translateY(-6px);
+      box-shadow: 0 6px 14px rgba(204, 7, 30, 0.3);
+    }
+
+    .hand-label {
+      text-align: center;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--muted);
+      margin-top: 8px;
+    }
+
+    .legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      justify-content: center;
       font-size: 0.8rem;
       color: var(--muted);
-      font-weight: 600;
-    }
-
-    /* Anker-Karten */
-    .anchor-list {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
-      gap: 10px;
-      margin-top: 10px;
-    }
-
-    .anchor-box {
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 12px;
-      background: #FAFAFB;
-    }
-
-    .anchor-num {
-      font-size: 1.2rem;
-      font-weight: 900;
-      color: var(--rewe-red);
-    }
-
-    /* Quiz & Praxischeck */
-    .quiz-options {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(145px, 1fr));
-      gap: 8px;
-      margin: 12px 0;
-    }
-
-    .opt-btn {
-      border: 1.5px solid var(--border);
-      background: #FFFFFF;
-      color: var(--text);
-      padding: 11px 10px;
-      border-radius: 10px;
-      font-size: 0.92rem;
-      font-weight: 700;
-      cursor: pointer;
-      text-align: center;
-    }
-
-    .opt-btn:hover {
-      border-color: var(--rewe-red);
-    }
-
-    .opt-btn.correct {
-      background: var(--ok-bg);
-      border-color: var(--ok-border);
-      color: var(--ok-text);
-    }
-
-    .opt-btn.wrong {
-      background: var(--err-bg);
-      border-color: var(--err-border);
-      color: var(--err-text);
-    }
-
-    .feedback-box {
-      border-radius: 10px;
-      padding: 12px 14px;
-      margin-top: 12px;
-      font-size: 0.93rem;
-      display: none;
-    }
-
-    .feedback-box.show {
-      display: block;
-    }
-
-    .feedback-box.ok {
-      background: var(--ok-bg);
-      color: var(--ok-text);
-      border: 1px solid var(--ok-border);
-    }
-
-    .feedback-box.err {
-      background: var(--err-bg);
-      color: var(--err-text);
-      border: 1px solid var(--err-border);
-    }
-
-    .mhd-box {
-      background: #FFFDF7;
-      border: 2px dashed #D4A017;
-      border-radius: 12px;
-      padding: 14px;
       margin-bottom: 12px;
     }
 
-    .mhd-date {
-      font-size: 1.3rem;
-      font-weight: 900;
-      letter-spacing: 0.5px;
-      color: #111111;
+    .legend span { display: inline-flex; align-items: center; gap: 6px; }
+    .swatch { width: 14px; height: 14px; border-radius: 4px; display: inline-block; }
+
+    .month-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+
+    .month-chip {
+      border: 1.5px solid var(--line);
+      background: #FFFFFF;
+      border-radius: 999px;
+      padding: 6px 12px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      cursor: pointer;
     }
 
-    .nav-footer {
+    .month-chip.on { background: var(--red); border-color: var(--red); color: #FFFFFF; }
+
+    .detail-box {
+      margin-top: 14px;
+      border: 1px solid var(--line);
+      border-left: 4px solid var(--red);
+      border-radius: 10px;
+      padding: 14px 16px;
+      background: #FFFFFF;
+    }
+
+    .detail-title { font-weight: 800; font-size: 1.05rem; }
+
+    /* ---------- Merkhilfen ---------- */
+    .rhyme {
+      background: #FAFBFC;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 18px 20px;
+      font-size: 1.05rem;
+      font-weight: 600;
+      line-height: 1.7;
+      position: relative;
+    }
+
+    .rhyme::before {
+      content: "„";
+      position: absolute;
+      left: 10px;
+      top: -14px;
+      font-size: 3rem;
+      color: var(--red);
+      font-weight: 900;
+    }
+
+    .rhyme mark { background: var(--blue-soft); color: var(--blue); padding: 0 4px; border-radius: 4px; }
+    .rhyme mark.feb { background: var(--amber-soft); color: var(--amber); }
+    .rhyme mark.all { background: var(--ok-soft); color: var(--ok); }
+
+    .timeline {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: 4px;
+      margin: 14px 0 6px;
+    }
+
+    .tl-cell {
+      text-align: center;
+      border-radius: 8px;
+      padding: 8px 0;
+      background: #F1F2F4;
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--muted);
+    }
+
+    .tl-cell b { display: block; font-size: 1rem; color: var(--text); }
+    .tl-cell.anchor { background: var(--red); color: rgba(255, 255, 255, 0.9); }
+    .tl-cell.anchor b { color: #FFFFFF; }
+
+    .table-wrap { overflow-x: auto; }
+
+    table { width: 100%; border-collapse: collapse; font-size: 0.92rem; }
+    th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--line); }
+    th { font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.5px; color: var(--muted); }
+    td.wrong-num { color: var(--err); font-weight: 700; text-decoration: line-through; }
+    td.right-num { color: var(--ok); font-weight: 900; }
+
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+
+    /* ---------- Praxis & Quiz ---------- */
+    .task-head {
       display: flex;
       justify-content: space-between;
+      align-items: center;
       gap: 10px;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+    }
+
+    .counter-pill {
+      font-size: 0.82rem;
+      font-weight: 800;
+      background: #F1F2F4;
+      padding: 4px 11px;
+      border-radius: 999px;
+      color: var(--muted);
+    }
+
+    .label-card {
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      overflow: hidden;
+      margin-bottom: 14px;
+    }
+
+    .label-strip {
+      background: var(--text);
+      color: #FFFFFF;
+      font-size: 0.74rem;
+      font-weight: 800;
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+      padding: 7px 14px;
+    }
+
+    .label-body { padding: 16px; background: #FFFDF8; }
+
+    .label-date {
+      font-family: "Consolas", "SF Mono", "Menlo", monospace;
+      font-size: 1.4rem;
+      font-weight: 800;
+      letter-spacing: 1px;
+      margin: 2px 0 8px;
+    }
+
+    .question { font-weight: 700; font-size: 1.05rem; margin: 0; }
+
+    .options {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+      gap: 8px;
+      margin: 12px 0;
+    }
+
+    .opt {
+      border: 1.5px solid var(--line);
+      background: #FFFFFF;
+      padding: 13px 12px;
+      border-radius: 12px;
+      font-size: 0.95rem;
+      font-weight: 700;
+      cursor: pointer;
+      text-align: center;
+      transition: border-color 0.15s, background 0.15s;
+    }
+
+    .opt:hover:not(:disabled) { border-color: var(--red); background: #FFFAFA; }
+    .opt:disabled { cursor: default; }
+    .opt.correct { background: var(--ok-soft); border-color: var(--ok-line); color: var(--ok); }
+    .opt.wrong { background: var(--err-soft); border-color: var(--err-line); color: var(--err); }
+
+    .feedback {
+      display: none;
+      border-radius: 12px;
+      padding: 12px 14px;
+      font-size: 0.95rem;
+      margin-top: 4px;
+    }
+
+    .feedback.show { display: block; }
+    .feedback.ok { background: var(--ok-soft); color: var(--ok); border: 1px solid var(--ok-line); }
+    .feedback.err { background: var(--err-soft); color: var(--err); border: 1px solid var(--err-line); }
+
+    .dots { display: flex; gap: 5px; flex-wrap: wrap; }
+    .dot { width: 10px; height: 10px; border-radius: 50%; background: #DADDE2; }
+    .dot.cur { background: var(--text); }
+    .dot.ok { background: var(--ok); }
+    .dot.err { background: var(--err); }
+
+    /* ---------- Ergebnis / Zertifikat ---------- */
+    .result { text-align: center; padding: 10px 0; }
+
+    .score-ring {
+      width: 120px;
+      height: 120px;
+      border-radius: 50%;
+      margin: 6px auto 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      font-weight: 900;
+    }
+
+    .score-ring .big { font-size: 2rem; line-height: 1; }
+    .score-ring .small { font-size: 0.8rem; font-weight: 700; opacity: 0.8; }
+    .score-ring.pass { background: var(--ok-soft); color: var(--ok); border: 6px solid var(--ok); }
+    .score-ring.fail { background: var(--amber-soft); color: var(--amber); border: 6px solid #C98A00; }
+
+    .certificate {
+      border: 2px solid var(--red);
+      border-radius: 16px;
+      padding: 26px 22px;
+      text-align: center;
+      background: var(--surface);
       margin-top: 16px;
     }
 
-    .cert-box {
-      text-align: center;
-      border: 2px solid var(--rewe-red);
-      border-radius: 14px;
-      padding: 20px;
-      background: var(--rewe-red-light);
-      margin-top: 14px;
+    .certificate .logo { display: inline-block; background: var(--red); color: #FFFFFF; }
+    .cert-kicker { font-size: 0.78rem; font-weight: 800; letter-spacing: 1px; text-transform: uppercase; color: var(--muted); margin: 12px 0 4px; }
+    .cert-name { font-size: 1.7rem; font-weight: 900; margin: 4px 0; color: var(--red); }
+    .cert-line { height: 1px; background: var(--line); margin: 16px auto; max-width: 320px; }
+    .cert-foot { display: flex; justify-content: center; gap: 28px; font-size: 0.85rem; color: var(--muted); flex-wrap: wrap; }
+    .cert-foot strong { display: block; color: var(--text); }
+
+    .name-field { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; margin-top: 14px; }
+
+    .name-field input {
+      border: 1.5px solid var(--line);
+      border-radius: var(--radius-sm);
+      padding: 10px 12px;
+      font: inherit;
+      min-width: 200px;
     }
 
-    .score-big {
-      font-size: 2rem;
-      font-weight: 900;
-      color: var(--rewe-red);
-      margin: 6px 0;
-    }
-
+    /* ---------- Toast ---------- */
     .toast {
       position: fixed;
-      bottom: 20px;
+      bottom: 22px;
       left: 50%;
-      transform: translateX(-50%) translateY(80px);
-      background: #1A1A1A;
+      transform: translateX(-50%) translateY(90px);
+      background: #1F2328;
       color: #FFFFFF;
-      padding: 10px 18px;
-      border-radius: 999px;
-      font-size: 0.88rem;
+      padding: 11px 18px;
+      border-radius: 12px;
+      font-size: 0.9rem;
       font-weight: 600;
-      z-index: 200;
+      z-index: 100;
       opacity: 0;
       transition: transform 0.25s ease, opacity 0.25s ease;
-      max-width: 90vw;
+      max-width: min(92vw, 520px);
       text-align: center;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
     }
 
-    .toast.show {
-      transform: translateX(-50%) translateY(0);
-      opacity: 1;
+    .toast.show { transform: translateX(-50%) translateY(0); opacity: 1; }
+
+    /* ---------- Responsive ---------- */
+    @media (max-width: 880px) {
+      .layout { grid-template-columns: 1fr; margin-top: 14px; padding: 0 12px; gap: 14px; }
+      .sidebar { position: static; padding: 10px; }
+      .sidebar-head, .course-facts, .nav-sub { display: none; }
+      .module-nav { flex-direction: row; overflow-x: auto; scrollbar-width: none; }
+      .module-nav::-webkit-scrollbar { display: none; }
+      .nav-item { width: auto; flex-shrink: 0; padding: 8px 12px 8px 8px; }
+      .nav-num { width: 26px; height: 26px; font-size: 0.78rem; }
+      .grid-2 { grid-template-columns: 1fr; }
     }
 
-    .module-panel {
-      display: none;
+    @media (max-width: 560px) {
+      .card { padding: 18px; }
+      h1 { font-size: 1.35rem; }
+      .topbar-inner { padding: 10px 12px; gap: 10px; }
+      .eyebrow-light { display: none; }
+      .share-label { display: none; }
+      .stats { gap: 8px; }
+      .stat { padding: 10px; }
+      .stat-value { font-size: 1.3rem; }
+      .hands { gap: 10px; padding: 18px 6px 10px; }
+      .hand-row { height: 84px; gap: 2px; }
+      .slot { font-size: 0.6rem; }
+      .slot.knuckle { height: 70px; border-radius: 16px 16px 6px 6px; }
+      .slot.dip { height: 40px; }
+      .timeline { gap: 2px; }
+      .tl-cell { font-size: 0.6rem; padding: 6px 0; }
+      .tl-cell b { font-size: 0.85rem; }
+      .panel-nav .btn { padding: 10px 12px; font-size: 0.88rem; }
     }
 
-    .module-panel.active {
-      display: block;
+    @media print {
+      body { background: #FFFFFF; }
+      .topbar, .sidebar, .panel-nav, .no-print, .toast { display: none !important; }
+      .layout { display: block; margin: 0; }
+      .panel { display: none !important; }
+      #panel-4 { display: block !important; }
+      #panel-4 .card { box-shadow: none; border: 0; }
     }
   </style>
 </head>
@@ -611,249 +828,415 @@
 
   <header class="topbar">
     <div class="topbar-inner">
-      <div class="brand">
-        <span class="rewe-badge">REWE</span>
-        <span class="brand-title">Tyler und die 12 Monate</span>
+      <span class="logo">REWE</span>
+      <div class="title-block">
+        <div class="eyebrow-light">Mitarbeiter-Schulung</div>
+        <div class="course-title">Monate &amp; Tage sicher beherrschen</div>
       </div>
       <div class="header-actions">
-        <button id="shareTopBtn" class="share-btn" type="button" title="Link teilen">
-          Teilen
+        <button id="shareTopBtn" class="icon-btn" type="button" title="Link teilen">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg>
+          <span class="share-label">Teilen</span>
         </button>
-        <a
-          class="help-btn"
-          href="https://youtube.com/watch?v=K0gXgIz62bg&is=TrVc4vHTyhYUjg_h"
-          target="_blank"
-          rel="noopener noreferrer"
-          aria-label="Hilfe-Video öffnen"
-          title="Hilfe-Video ansehen"
-        >?</a>
+        <a class="icon-btn solid" href="https://youtube.com/watch?v=K0gXgIz62bg&is=TrVc4vHTyhYUjg_h"
+           target="_blank" rel="noopener noreferrer" aria-label="Hilfe-Video öffnen" title="Hilfe-Video ansehen">?</a>
       </div>
     </div>
-    <div class="progress-wrap">
-      <div class="progress-inner">
-        <div class="progress-meta">
-          <span id="progressLabel">Modul 1 von 5</span>
-          <span id="progressPercent">20 %</span>
-        </div>
-        <div class="progress-track">
-          <div id="progressFill" class="progress-fill"></div>
-        </div>
-      </div>
-    </div>
+    <div class="progress-track"><div id="progressFill" class="progress-fill"></div></div>
   </header>
 
-  <main class="container">
-    <nav class="stepper" aria-label="Lernmodule">
-      <button class="step-pill active" data-step="0" type="button">1. Übersicht</button>
-      <button class="step-pill" data-step="1" type="button">2. Knöchel-Regel</button>
-      <button class="step-pill" data-step="2" type="button">3. Eselsbrücken</button>
-      <button class="step-pill" data-step="3" type="button">4. Markt-Praxis</button>
-      <button class="step-pill" data-step="4" type="button">5. Abschluss-Check</button>
-    </nav>
-
-    <!-- MODUL 1: ÜBERSICHT -->
-    <section id="panel-0" class="module-panel active">
-      <div class="card">
-        <span class="module-tag">Modul 1 · Grundlagen</span>
-        <h1>Willkommen bei „Tyler und die 12 Monate“</h1>
-        <p>
-          Hey Tyler! Ein Jahr hat immer <strong>12 Monate</strong>. Wenn man sich Zahlen, Reihenfolgen
-          und Tagesanzahlen schwer merken kann, hilft kein stumpfes Auswendiglernen – sondern klare Regeln
-          und kleine Tricks.
-        </p>
-        <div class="callout">
-          <strong>Merksatz für den Start:</strong> Jeder Monat hat eine feste Nummer von <strong>1 bis 12</strong>
-          und entweder <strong>31 Tage</strong>, <strong>30 Tage</strong> oder im Februar <strong>28 bzw. 29 Tage</strong>.
-        </div>
-
-        <div class="toolbar">
-          <button id="toggleLeapBtn" class="btn btn-outline-red" type="button">
-            Schaltjahr: AUS (Feb = 28)
-          </button>
-          <button id="hideNumsBtn" class="btn" type="button">Nummern verdecken</button>
-          <button id="hideDaysBtn" class="btn" type="button">Tage verdecken</button>
-        </div>
-
-        <div id="monthsGrid" class="months-grid"></div>
+  <div class="layout">
+    <aside class="sidebar">
+      <div class="sidebar-head">Kursinhalt</div>
+      <nav id="moduleNav" class="module-nav" aria-label="Lernmodule"></nav>
+      <div class="course-facts">
+        <div>Dauer: <strong>ca. 15 Minuten</strong></div>
+        <div>Abschluss: <strong>Test mit 10 Fragen</strong></div>
+        <div>Bestanden ab: <strong>8 von 10 richtig</strong></div>
       </div>
+    </aside>
 
-      <div class="nav-footer">
-        <div></div>
-        <button class="btn btn-primary" data-next="1" type="button">Weiter zur Knöchel-Regel →</button>
-      </div>
-    </section>
-
-    <!-- MODUL 2: KNÖCHEL-REGEL -->
-    <section id="panel-1" class="module-panel">
-      <div class="card">
-        <span class="module-tag">Modul 2 · Hand-Trick</span>
-        <h2>Die Knöchel-Regel (Nie wieder raten, ob 30 oder 31)</h2>
-        <p>
-          Mach eine Faust mit der linken Hand und schau auf deine Fingerknöchel und die Dellen dazwischen:
-        </p>
-        <div class="callout info">
-          <strong>Hoher Knöchel = 31 Tage</strong> · <strong>Tiefe Delle = 30 Tage</strong> (außer Februar mit 28/29 Tagen).<br />
-          Du zählst von links nach rechts bis zum <strong>7. Monat (Juli = Knöchel)</strong> und fängst beim
-          <strong>8. Monat (August = wieder Knöchel)</strong> direkt vorne an!
-        </div>
-
-        <div id="knuckleGrid" class="knuckle-wrap"></div>
-        <div id="knuckleDetail" class="callout" style="margin-top: 12px;">
-          Tippe oben auf einen Monat, um zu sehen, ob er auf einem Knöchel oder in einer Delle liegt.
-        </div>
-      </div>
-
-      <div class="nav-footer">
-        <button class="btn" data-next="0" type="button">← Zurück</button>
-        <button class="btn btn-primary" data-next="2" type="button">Weiter zu Eselsbrücken →</button>
-      </div>
-    </section>
-
-    <!-- MODUL 3: ESELSBRÜCKEN -->
-    <section id="panel-2" class="module-panel">
-      <div class="card">
-        <span class="module-tag">Modul 3 · Merkhilfen</span>
-        <h2>Anker-Zahlen &amp; Eselsbrücken für Tyler</h2>
-        <p>
-          Statt alle 12 Nummern aus dem Nichts zu ziehen, merkst du dir ein paar feste Ankerpunkte
-          und zählst von dort nur ein, zwei Schritte weiter oder zurück:
-        </p>
-
-        <div class="anchor-list">
-          <div class="anchor-box">
-            <div class="anchor-num">1 · Januar</div>
-            <div>Neujahr = Nummer <strong>1</strong>. Hat <strong>31 Tage</strong> (1. Knöchel).</div>
-          </div>
-          <div class="anchor-box">
-            <div class="anchor-num">2 · Februar</div>
-            <div>Der Sonderfall: <strong>28 Tage</strong>, im Schaltjahr <strong>29 Tage</strong>.</div>
-          </div>
-          <div class="anchor-box">
-            <div class="anchor-num">4 · April</div>
-            <div>Das Wort <strong>A-P-R-I-L</strong> hat <strong>4 Buchstaben</strong> = Monat <strong>4</strong> (30 Tage).</div>
-          </div>
-          <div class="anchor-box">
-            <div class="anchor-num">6 · Juni</div>
-            <div>Genau die <strong>Mitte des Jahres</strong> (6 von 12). Hat <strong>30 Tage</strong>.</div>
-          </div>
-          <div class="anchor-box">
-            <div class="anchor-num">7 &amp; 8 · Juli &amp; August</div>
-            <div>Zwei 31er direkt hintereinander! Dort wechselt die Hand am Knöchel.</div>
-          </div>
-          <div class="anchor-box">
-            <div class="anchor-num">10 · Oktober</div>
-            <div>Achtung Falle: „Okto-“ klingt nach 8, ist im Kalender aber Monat <strong>10</strong> (31 Tage).</div>
-          </div>
-          <div class="anchor-box">
-            <div class="anchor-num">12 · Dezember</div>
-            <div>Weihnachten &amp; Jahresende = der letzte Monat = <strong>12</strong> (31 Tage).</div>
+    <main>
+      <!-- MODUL 1 -->
+      <section id="panel-0" class="panel active">
+        <div class="card hero">
+          <span class="eyebrow">Modul 1 · Grundlagen</span>
+          <h1>Hey Tyler – willkommen zur Schulung!</h1>
+          <p class="lead">
+            Im Markt hast du jeden Tag mit Daten zu tun: MHD-Kontrolle, Wareneingang, Aktionszeiträume.
+            Hier lernst du Schritt für Schritt, welcher Monat welche Nummer hat und wie viele Tage er hat –
+            mit einfachen Tricks statt stumpfem Auswendiglernen.
+          </p>
+          <div class="hero-meta">
+            <span class="chip">5 Module</span>
+            <span class="chip">ca. 15 Min.</span>
+            <span class="chip">Mit Abschlusstest</span>
           </div>
         </div>
 
-        <div class="callout warn" style="margin-top: 14px;">
-          <strong>Typischer Stolperstein:</strong> September (9), Oktober (10), November (11), Dezember (12)
-          werden oft durcheinandergeworfen. Merk dir: <strong>Dezember ist immer 12</strong> – von dort rückwärts zählen!
-        </div>
-      </div>
-
-      <div class="nav-footer">
-        <button class="btn" data-next="1" type="button">← Zurück</button>
-        <button class="btn btn-primary" data-next="3" type="button">Weiter zur Markt-Praxis →</button>
-      </div>
-    </section>
-
-    <!-- MODUL 4: MARKT-PRAXIS -->
-    <section id="panel-3" class="module-panel">
-      <div class="card">
-        <span class="module-tag">Modul 4 · Praxis im Markt</span>
-        <h2>Monate &amp; Tage im Alltag erkennen</h2>
-        <p>
-          Im Markt begegnen dir Daten ständig – zum Beispiel bei Wareneingang, Aktionen oder Haltbarkeit.
-          Teste hier, wie schnell du Datum und Monatslänge zuordnest:
-        </p>
-
-        <div class="mhd-box">
-          <div style="font-size: 0.8rem; font-weight: 700; color: #7A5800;">PRAXIS-AUFGABE</div>
-          <div id="mhdScenario" class="mhd-date" style="margin-top: 4px;"></div>
-          <p id="mhdQuestion" style="margin: 8px 0 0; font-weight: 600;"></p>
+        <div class="card">
+          <h2>Das lernst du heute</h2>
+          <ul class="objectives">
+            <li><span class="check-dot">✓</span><span>Alle 12 Monate mit ihrer <strong>Nummer</strong> (01 bis 12) sicher zuordnen</span></li>
+            <li><span class="check-dot">✓</span><span>Wissen, ob ein Monat <strong>30 oder 31 Tage</strong> hat – mit der Knöchel-Regel</span></li>
+            <li><span class="check-dot">✓</span><span>Den <strong>Februar</strong> richtig behandeln (28 Tage, im Schaltjahr 29)</span></li>
+            <li><span class="check-dot">✓</span><span>Daten auf Etiketten und Lieferscheinen schnell und fehlerfrei lesen</span></li>
+          </ul>
         </div>
 
-        <div id="mhdOptions" class="quiz-options"></div>
-        <div id="mhdFeedback" class="feedback-box"></div>
+        <div class="card">
+          <span class="eyebrow">Überblick</span>
+          <h2>Die 12 Monate auf einen Blick</h2>
+          <p class="muted">Tippe auf einen Monat für einen Merktipp. Mit „verdecken“ kannst du dich selbst abfragen.</p>
 
-        <div class="toolbar" style="margin-top: 12px;">
-          <button id="nextMhdBtn" class="btn btn-outline-red" type="button">Nächste Praxis-Aufgabe</button>
-        </div>
-      </div>
+          <div class="stats">
+            <div class="stat s31"><div class="stat-value">7 ×</div><div class="stat-label">31 Tage</div></div>
+            <div class="stat s30"><div class="stat-value">4 ×</div><div class="stat-label">30 Tage</div></div>
+            <div class="stat sfeb"><div class="stat-value" id="febStat">1 × 28</div><div class="stat-label">Februar</div></div>
+          </div>
 
-      <div class="nav-footer">
-        <button class="btn" data-next="2" type="button">← Zurück</button>
-        <button class="btn btn-primary" data-next="4" type="button">Weiter zum Abschluss-Check →</button>
-      </div>
-    </section>
+          <div class="toolbar">
+            <button id="toggleLeapBtn" class="btn toggle" type="button" aria-pressed="false">Schaltjahr: aus</button>
+            <button id="hideNumsBtn" class="btn toggle" type="button" aria-pressed="false">Nummern verdecken</button>
+            <button id="hideDaysBtn" class="btn toggle" type="button" aria-pressed="false">Tage verdecken</button>
+          </div>
 
-    <!-- MODUL 5: ABSCHLUSS-CHECK -->
-    <section id="panel-4" class="module-panel">
-      <div class="card">
-        <span class="module-tag">Modul 5 · Abschluss-Check</span>
-        <h2>Schnell-Test für Tyler</h2>
-        <p id="quizCounter" style="font-weight: 700; color: var(--muted);">Frage 1 von 8</p>
-        <h3 id="quizQuestion" style="font-size: 1.1rem; margin-bottom: 10px;"></h3>
+          <div id="monthGrid" class="month-grid"></div>
 
-        <div id="quizOptions" class="quiz-options"></div>
-        <div id="quizFeedback" class="feedback-box"></div>
-
-        <div class="toolbar" style="margin-top: 14px;">
-          <button id="nextQuizBtn" class="btn btn-primary" type="button" style="display: none;">
-            Nächste Frage →
-          </button>
-          <button id="restartQuizBtn" class="btn" type="button">Test neu starten</button>
+          <div class="callout brand">
+            <span class="callout-icon">!</span>
+            <div>
+              <strong>Ein Jahr hat 12 Monate und <span id="yearDays">365</span> Tage.</strong>
+              Im Schaltjahr hat der Februar 29 Tage, dann sind es 366. Schaltjahre kommen alle 4 Jahre –
+              das nächste ist <strong>2028</strong>.
+            </div>
+          </div>
         </div>
 
-        <div id="certificateBox" class="cert-box" style="display: none;">
-          <div class="rewe-badge" style="display: inline-block; margin-bottom: 8px;">SCHULUNG ABGESCHLOSSEN</div>
-          <h2 style="margin-bottom: 4px;">Tyler hat alle 12 Monate gecheckt!</h2>
-          <div id="finalScoreText" class="score-big"></div>
-          <p id="finalComment" style="margin-bottom: 14px;"></p>
-          <button id="shareCertBtn" class="btn btn-primary" type="button">
-            Link auf Handy teilen
-          </button>
+        <div class="panel-nav">
+          <span></span>
+          <button class="btn btn-primary" data-goto="1" type="button">Weiter: Knöchel-Regel →</button>
         </div>
-      </div>
+      </section>
 
-      <div class="nav-footer">
-        <button class="btn" data-next="3" type="button">← Zurück</button>
-        <button class="btn" data-next="0" type="button">↑ Zur Übersicht</button>
-      </div>
-    </section>
-  </main>
+      <!-- MODUL 2 -->
+      <section id="panel-1" class="panel">
+        <div class="card">
+          <span class="eyebrow">Modul 2 · Hand-Trick</span>
+          <h2>Die Knöchel-Regel: 30 oder 31 Tage?</h2>
+          <p class="lead">Deine Hände sind ein Kalender, den du immer dabei hast.</p>
+
+          <div class="grid-2">
+            <div class="callout info" style="margin: 0;">
+              <span class="callout-icon">1</span>
+              <div>Mach <strong>zwei Fäuste</strong> und halte sie nebeneinander. Die <strong>Handrücken</strong> zeigen zu dir, die <strong>Zeigefinger</strong> berühren sich in der Mitte.</div>
+            </div>
+            <div class="callout info" style="margin: 0;">
+              <span class="callout-icon">2</span>
+              <div>Zähle <strong>von links nach rechts</strong>, beginnend beim kleinen Finger links: <strong>Knöchel = 31 Tage</strong>, <strong>Delle = 30 Tage</strong>.</div>
+            </div>
+          </div>
+
+          <div class="hands" id="hands" aria-label="Darstellung der beiden Fäuste"></div>
+          <div class="legend">
+            <span><i class="swatch" style="background:#F3C5B3"></i>Knöchel = 31 Tage</span>
+            <span><i class="swatch" style="background:#E9B39F"></i>Delle = 30 Tage</span>
+            <span><i class="swatch" style="background:var(--red)"></i>Ausgewählt</span>
+          </div>
+
+          <div id="monthChips" class="month-chips" role="group" aria-label="Monat auswählen"></div>
+
+          <div class="toolbar">
+            <button id="prevMonthBtn" class="btn" type="button">← Vorheriger</button>
+            <button id="nextMonthBtn" class="btn btn-ghost-red" type="button">Nächster Monat →</button>
+            <button id="autoPlayBtn" class="btn" type="button">▶ Automatisch durchgehen</button>
+          </div>
+
+          <div id="knuckleDetail" class="detail-box" aria-live="polite"></div>
+
+          <div class="callout warn">
+            <span class="callout-icon">!</span>
+            <div>
+              <strong>Zwei Ausnahmen merken:</strong> Der <strong>Februar</strong> liegt in einer Delle, hat aber nur
+              <strong>28 Tage</strong> (Schaltjahr 29). Und <strong>Juli &amp; August</strong> liegen auf den beiden
+              Zeigefinger-Knöcheln direkt nebeneinander – beide haben <strong>31 Tage</strong>.
+            </div>
+          </div>
+          <p class="muted" style="font-size: 0.9rem; margin: 0;">
+            Nur eine Hand frei? Dann zählst du mit der linken Faust bis Juli (Zeigefinger) und fängst für August
+            wieder vorne beim kleinen Finger an.
+          </p>
+        </div>
+
+        <div class="panel-nav">
+          <button class="btn" data-goto="0" type="button">← Zurück</button>
+          <button class="btn btn-primary" data-goto="2" type="button">Weiter: Merkhilfen →</button>
+        </div>
+      </section>
+
+      <!-- MODUL 3 -->
+      <section id="panel-2" class="panel">
+        <div class="card">
+          <span class="eyebrow">Modul 3 · Merkhilfen</span>
+          <h2>Der Reim für die Tage</h2>
+          <p class="muted">Diesen Spruch kennen viele – einmal laut sagen hilft beim Merken:</p>
+          <div class="rhyme">
+            <mark>Dreißig</mark> Tage hat September, April, Juni und November.<br />
+            Der <mark class="feb">Februar</mark> hat achtundzwanzig, im Schaltjahr neunundzwanzig.<br />
+            <mark class="all">Alle anderen</mark> einunddreißig.
+          </div>
+        </div>
+
+        <div class="card">
+          <span class="eyebrow">Anker-Monate</span>
+          <h2>Nummern finden mit 3 – 6 – 9 – 12</h2>
+          <p>
+            Merk dir nur die <strong>Quartalsmonate</strong>: jedes Vierteljahr endet in einem Monat mit der Nummer
+            <strong>3, 6, 9 oder 12</strong>. Von dort zählst du höchstens einen Schritt vor oder zurück.
+          </p>
+          <div id="timeline" class="timeline"></div>
+          <div class="grid-2" style="margin-top: 12px;">
+            <div class="callout brand" style="margin: 0;">
+              <span class="callout-icon">3</span>
+              <div><strong>März = 3</strong> – Ende des 1. Quartals. <br /><strong>Juni = 6</strong> – genau die Jahresmitte.</div>
+            </div>
+            <div class="callout brand" style="margin: 0;">
+              <span class="callout-icon">9</span>
+              <div><strong>September = 9</strong> – Ende des 3. Quartals. <br /><strong>Dezember = 12</strong> – Weihnachten, letzter Monat.</div>
+            </div>
+          </div>
+          <p class="muted" style="margin: 12px 0 0;">
+            Beispiel: Monat 08? → Einer vor September (9) = <strong>August</strong>. Monat 04? → Einer nach März (3) = <strong>April</strong>.
+          </p>
+        </div>
+
+        <div class="card">
+          <span class="eyebrow">Achtung Falle</span>
+          <h2>Die „falschen“ Namen ab September</h2>
+          <p>
+            Die Namen klingen nach Zahlen, die <strong>nicht</strong> stimmen. Grund: Im alten römischen Kalender
+            begann das Jahr im März – deshalb sind die echten Nummern immer <strong>2 höher</strong>.
+          </p>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th>Monat</th><th>Klingt nach</th><th>Richtige Nummer</th><th>Tage</th></tr>
+              </thead>
+              <tbody>
+                <tr><td><strong>September</strong></td><td class="wrong-num">7 (sieben)</td><td class="right-num">09</td><td>30</td></tr>
+                <tr><td><strong>Oktober</strong></td><td class="wrong-num">8 (Oktopus)</td><td class="right-num">10</td><td>31</td></tr>
+                <tr><td><strong>November</strong></td><td class="wrong-num">9 (neun)</td><td class="right-num">11</td><td>30</td></tr>
+                <tr><td><strong>Dezember</strong></td><td class="wrong-num">10 (Dezimal)</td><td class="right-num">12</td><td>31</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="callout warn" style="margin-bottom: 0;">
+            <span class="callout-icon">!</span>
+            <div>Sicherster Weg: <strong>Dezember ist immer 12.</strong> Von dort rückwärts zählen: November 11, Oktober 10, September 9.</div>
+          </div>
+        </div>
+
+        <div class="panel-nav">
+          <button class="btn" data-goto="1" type="button">← Zurück</button>
+          <button class="btn btn-primary" data-goto="3" type="button">Weiter: Praxis im Markt →</button>
+        </div>
+      </section>
+
+      <!-- MODUL 4 -->
+      <section id="panel-3" class="panel">
+        <div class="card">
+          <span class="eyebrow">Modul 4 · Praxis im Markt</span>
+          <h2>Daten auf Etiketten richtig lesen</h2>
+          <div class="callout info">
+            <span class="callout-icon">i</span>
+            <div>
+              Daten stehen meist als <strong>TT.MM.JJJJ</strong> – Tag, Monat, Jahr. <strong>15.09.2027</strong> heißt also:
+              15. Tag im Monat <strong>09 = September</strong>, Jahr 2027. Die Monatszahl steht immer in der <strong>Mitte</strong>.
+            </div>
+          </div>
+
+          <div class="task-head">
+            <span id="practiceCounter" class="counter-pill"></span>
+            <span id="practiceScore" class="counter-pill"></span>
+          </div>
+
+          <div class="label-card">
+            <div id="practiceTag" class="label-strip"></div>
+            <div class="label-body">
+              <div id="practiceDate" class="label-date"></div>
+              <p id="practiceQuestion" class="question"></p>
+            </div>
+          </div>
+
+          <div id="practiceOptions" class="options"></div>
+          <div id="practiceFeedback" class="feedback" aria-live="polite"></div>
+
+          <div class="toolbar" style="margin-bottom: 0;">
+            <button id="nextPracticeBtn" class="btn btn-ghost-red" type="button">Nächste Aufgabe →</button>
+          </div>
+        </div>
+
+        <div class="panel-nav">
+          <button class="btn" data-goto="2" type="button">← Zurück</button>
+          <button class="btn btn-primary" data-goto="4" type="button">Weiter: Abschlusstest →</button>
+        </div>
+      </section>
+
+      <!-- MODUL 5 -->
+      <section id="panel-4" class="panel">
+        <div class="card">
+          <div id="quizArea">
+            <span class="eyebrow no-print">Modul 5 · Abschlusstest</span>
+            <div class="task-head">
+              <h2 style="margin: 0;">Zeig, was du kannst</h2>
+              <span id="quizCounter" class="counter-pill"></span>
+            </div>
+            <div id="quizDots" class="dots" style="margin-bottom: 14px;"></div>
+            <p id="quizQuestion" class="question"></p>
+            <div id="quizOptions" class="options"></div>
+            <div id="quizFeedback" class="feedback" aria-live="polite"></div>
+            <div class="toolbar" style="margin-bottom: 0;">
+              <button id="nextQuizBtn" class="btn btn-primary" type="button" hidden>Nächste Frage →</button>
+            </div>
+          </div>
+
+          <div id="resultArea" hidden>
+            <div class="result no-print">
+              <span class="eyebrow">Ergebnis</span>
+              <div id="scoreRing" class="score-ring"><span id="scoreBig" class="big"></span><span class="small">Punkte</span></div>
+              <h2 id="resultTitle"></h2>
+              <p id="resultText" class="muted"></p>
+              <div class="toolbar" style="justify-content: center;">
+                <button id="restartQuizBtn" class="btn" type="button">↻ Test wiederholen</button>
+                <button class="btn" data-goto="1" type="button">Knöchel-Regel ansehen</button>
+              </div>
+            </div>
+
+            <div id="certificate" class="certificate" hidden>
+              <span class="logo">REWE</span>
+              <div class="cert-kicker">Teilnahmebestätigung</div>
+              <div class="muted">Hiermit wird bestätigt, dass</div>
+              <div id="certName" class="cert-name">Tyler</div>
+              <div class="muted">die Schulung <strong style="color: var(--text);">„Monate &amp; Tage sicher beherrschen“</strong> erfolgreich abgeschlossen hat.</div>
+              <div class="cert-line"></div>
+              <div class="cert-foot">
+                <div>Datum<strong id="certDate"></strong></div>
+                <div>Ergebnis<strong id="certScore"></strong></div>
+              </div>
+              <div class="name-field no-print">
+                <input id="nameInput" type="text" value="Tyler" maxlength="40" aria-label="Name auf der Bestätigung" />
+                <button id="printBtn" class="btn" type="button">Drucken / PDF</button>
+                <button id="shareCertBtn" class="btn btn-primary" type="button">Link teilen</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="panel-nav">
+          <button class="btn" data-goto="3" type="button">← Zurück</button>
+          <button class="btn" data-goto="0" type="button">↑ Zum Anfang</button>
+        </div>
+      </section>
+    </main>
+  </div>
 
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
   <script>
+    /* ---------- Daten ---------- */
     const MONTHS = [
-      { num: 1, name: "Januar", days: 31, spot: "Knöchel", hand: "Linke Hand · Zeigefinger", tip: "Start des Jahres (1) & 1. Knöchel = 31 Tage." },
-      { num: 2, name: "Februar", days: 28, spot: "Sonderfall", hand: "Linke Hand · Mittelfinger (Delle)", tip: "Hat 28 Tage, im Schaltjahr 29 Tage." },
-      { num: 3, name: "März", days: 31, spot: "Knöchel", hand: "Linke Hand · Mittelfinger", tip: "Nach Februar (2) kommt März (3) auf dem Knöchel = 31 Tage." },
-      { num: 4, name: "April", days: 30, spot: "Delle", hand: "Linke Hand · Ringfinger (Delle)", tip: "4 Buchstaben im Wort April = Monat 4, Delle = 30 Tage." },
-      { num: 5, name: "Mai", days: 31, spot: "Knöchel", hand: "Linke Hand · Ringfinger", tip: "Knöchel = 31 Tage." },
-      { num: 6, name: "Juni", days: 30, spot: "Delle", hand: "Linke Hand · Kleiner Finger (Delle)", tip: "Mitte des Jahres (6), Delle = 30 Tage." },
-      { num: 7, name: "Juli", days: 31, spot: "Knöchel", hand: "Linke Hand · Kleiner Finger", tip: "Ende der 1. Runde am Knöchel = 31 Tage." },
-      { num: 8, name: "August", days: 31, spot: "Knöchel", hand: "Neustart · Zeigefinger", tip: "Neustart auf dem Knöchel: Juli und August haben beide 31 Tage!" },
-      { num: 9, name: "September", days: 30, spot: "Delle", hand: "Neustart · Mittelfinger (Delle)", tip: "Delle nach August = 30 Tage." },
-      { num: 10, name: "Oktober", days: 31, spot: "Knöchel", hand: "Neustart · Mittelfinger", tip: "Monat 10 (nicht 8!), Knöchel = 31 Tage." },
-      { num: 11, name: "November", days: 30, spot: "Delle", hand: "Neustart · Ringfinger (Delle)", tip: "Ein Monat vor Dezember (11), Delle = 30 Tage." },
-      { num: 12, name: "Dezember", days: 31, spot: "Knöchel", hand: "Neustart · Ringfinger", tip: "Letzter Monat (12), Knöchel = 31 Tage." }
+      { num: 1, name: "Januar", short: "Jan", days: 31, tip: "Der Jahresanfang – Monat 01." },
+      { num: 2, name: "Februar", short: "Feb", days: 28, tip: "Der Sonderfall: 28 Tage, im Schaltjahr 29." },
+      { num: 3, name: "März", short: "Mär", days: 31, tip: "Anker-Monat 3: Ende des 1. Quartals." },
+      { num: 4, name: "April", short: "Apr", days: 30, tip: "Einer nach März (3) = 04. Steht im Reim: 30 Tage." },
+      { num: 5, name: "Mai", short: "Mai", days: 31, tip: "Einer vor Juni (6) = 05." },
+      { num: 6, name: "Juni", short: "Jun", days: 30, tip: "Anker-Monat 6: genau die Jahresmitte." },
+      { num: 7, name: "Juli", short: "Jul", days: 31, tip: "Einer nach Juni (6) = 07. Linker Zeigefinger-Knöchel." },
+      { num: 8, name: "August", short: "Aug", days: 31, tip: "Einer vor September (9) = 08. Wie Juli: 31 Tage!" },
+      { num: 9, name: "September", short: "Sep", days: 30, tip: "Anker-Monat 9 – klingt nach 7, ist aber 09." },
+      { num: 10, name: "Oktober", short: "Okt", days: 31, tip: "Klingt nach 8 („Okto“), ist aber 10." },
+      { num: 11, name: "November", short: "Nov", days: 30, tip: "Einer vor Dezember (12) = 11." },
+      { num: 12, name: "Dezember", short: "Dez", days: 31, tip: "Anker-Monat 12: Weihnachten, letzter Monat." }
     ];
+
+    const MODULES = [
+      { title: "Grundlagen", sub: "Die 12 Monate" },
+      { title: "Knöchel-Regel", sub: "30 oder 31 Tage?" },
+      { title: "Merkhilfen", sub: "Reim & Anker-Monate" },
+      { title: "Praxis im Markt", sub: "Etiketten lesen" },
+      { title: "Abschlusstest", sub: "10 Fragen" }
+    ];
+
+    // Zwei Fäuste nebeneinander, Handrücken zum Betrachter: links kleiner Finger … Zeigefinger | Zeigefinger … kleiner Finger
+    const HANDS = [
+      {
+        label: "Linke Faust",
+        slots: [
+          { knuckle: true, where: "Knöchel des kleinen Fingers" },
+          { knuckle: false, where: "Delle zwischen kleinem Finger und Ringfinger" },
+          { knuckle: true, where: "Knöchel des Ringfingers" },
+          { knuckle: false, where: "Delle zwischen Ring- und Mittelfinger" },
+          { knuckle: true, where: "Knöchel des Mittelfingers" },
+          { knuckle: false, where: "Delle zwischen Mittel- und Zeigefinger" },
+          { knuckle: true, where: "Knöchel des Zeigefingers" }
+        ]
+      },
+      {
+        label: "Rechte Faust",
+        slots: [
+          { knuckle: true, where: "Knöchel des Zeigefingers" },
+          { knuckle: false, where: "Delle zwischen Zeige- und Mittelfinger" },
+          { knuckle: true, where: "Knöchel des Mittelfingers" },
+          { knuckle: false, where: "Delle zwischen Mittel- und Ringfinger" },
+          { knuckle: true, where: "Knöchel des Ringfingers" },
+          { knuckle: false, where: "Delle zwischen Ringfinger und kleinem Finger" },
+          { knuckle: true, where: "Knöchel des kleinen Fingers" }
+        ]
+      }
+    ];
+
+    // Monat 1–7 auf der linken Faust, 8–12 auf der rechten
+    HANDS[0].slots.forEach((s, i) => { s.month = i + 1; });
+    HANDS[1].slots.forEach((s, i) => { if (i < 5) s.month = i + 8; });
+
+    const STORAGE_KEY = "rewe-monate-schulung-v2";
 
     let currentStep = 0;
     let isLeapYear = false;
     let hideNums = false;
     let hideDays = false;
+    let selectedMonth = 1;
+    let autoPlayTimer = null;
+    let visited = loadVisited();
 
-    function getDays(month) {
-      if (month.num === 2) return isLeapYear ? 29 : 28;
-      return month.days;
+    function getDays(m) {
+      return m.num === 2 ? (isLeapYear ? 29 : 28) : m.days;
+    }
+
+    function pad(n) {
+      return String(n).padStart(2, "0");
+    }
+
+    function shuffle(arr) {
+      const a = arr.slice();
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+      return a;
+    }
+
+    function loadVisited() {
+      try {
+        const raw = JSON.parse(localStorage.getItem(STORAGE_KEY));
+        return new Set(Array.isArray(raw) ? raw : [0]);
+      } catch (e) {
+        return new Set([0]);
+      }
+    }
+
+    function saveVisited() {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify([...visited])); } catch (e) { /* z. B. privater Modus */ }
     }
 
     function showToast(msg) {
@@ -861,16 +1244,14 @@
       toast.textContent = msg;
       toast.classList.add("show");
       clearTimeout(window._toastTimer);
-      window._toastTimer = setTimeout(() => {
-        toast.classList.remove("show");
-      }, 2800);
+      window._toastTimer = setTimeout(() => toast.classList.remove("show"), 3200);
     }
 
     async function shareTrainingLink() {
       const url = window.location.href;
       const shareData = {
-        title: "Tyler und die 12 Monate – REWE Schulung",
-        text: "Hey Tyler, hier ist deine interaktive Schulung für Monate, Nummern und Tagesanzahlen:",
+        title: "Monate & Tage sicher beherrschen – REWE Schulung",
+        text: "Hey Tyler, hier ist deine interaktive Schulung zu Monaten, Nummern und Tagen:",
         url: url
       };
 
@@ -885,280 +1266,495 @@
 
       try {
         await navigator.clipboard.writeText(url);
-        showToast("Link in die Zwischenablage kopiert – jetzt bei WhatsApp einfügen!");
+        showToast("Link kopiert – jetzt z. B. bei WhatsApp einfügen.");
       } catch (e) {
-        showToast("Bitte den Link oben aus der Adresszeile kopieren und teilen.");
+        showToast("Bitte den Link aus der Adresszeile kopieren und teilen.");
       }
     }
 
-    function goToStep(stepIndex) {
-      currentStep = Math.max(0, Math.min(4, stepIndex));
-      document.querySelectorAll(".module-panel").forEach((el, idx) => {
-        el.classList.toggle("active", idx === currentStep);
+    /* ---------- Navigation ---------- */
+    function renderNav() {
+      const nav = document.getElementById("moduleNav");
+      nav.innerHTML = "";
+      MODULES.forEach((mod, idx) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        const isDone = visited.has(idx) && idx !== currentStep && idx < 4;
+        btn.className = "nav-item" + (idx === currentStep ? " active" : "") + (isDone ? " done" : "");
+        btn.setAttribute("aria-current", idx === currentStep ? "step" : "false");
+        btn.innerHTML = `
+          <span class="nav-num">${isDone ? "✓" : idx + 1}</span>
+          <span class="nav-text">
+            <span class="nav-title">${mod.title}</span>
+            <span class="nav-sub">${mod.sub}</span>
+          </span>`;
+        btn.addEventListener("click", () => goToStep(idx));
+        nav.appendChild(btn);
       });
-      document.querySelectorAll(".step-pill").forEach((pill, idx) => {
-        pill.classList.toggle("active", idx === currentStep);
-        if (idx < currentStep) pill.classList.add("done");
-      });
+      const active = nav.querySelector(".active");
+      if (active) active.scrollIntoView({ block: "nearest", inline: "center" });
+    }
 
-      const pct = (currentStep + 1) * 20;
-      document.getElementById("progressLabel").textContent = `Modul ${currentStep + 1} von 5`;
-      document.getElementById("progressPercent").textContent = `${pct} %`;
-      document.getElementById("progressFill").style.width = `${pct}%`;
+    function goToStep(idx) {
+      currentStep = Math.max(0, Math.min(MODULES.length - 1, idx));
+      visited.add(currentStep);
+      saveVisited();
+      stopAutoPlay();
+
+      document.querySelectorAll(".panel").forEach((el, i) => el.classList.toggle("active", i === currentStep));
+      document.getElementById("progressFill").style.width = `${((currentStep + 1) / MODULES.length) * 100}%`;
+      renderNav();
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
 
-    function renderMonthsGrid() {
-      const grid = document.getElementById("monthsGrid");
+    /* ---------- Modul 1 ---------- */
+    function renderMonthGrid() {
+      const grid = document.getElementById("monthGrid");
       grid.innerHTML = "";
 
       MONTHS.forEach((m) => {
         const d = getDays(m);
-        const badgeClass = m.num === 2 ? "days-feb" : d === 31 ? "days-31" : "days-30";
-        const numCls = hideNums ? "month-num hidden-val" : "month-num";
-        const daysCls = hideDays ? `month-days-badge ${badgeClass} hidden-val` : `month-days-badge ${badgeClass}`;
-
-        const tile = document.createElement("div");
+        const cls = m.num === 2 ? "dfeb" : d === 31 ? "d31" : "d30";
+        const tile = document.createElement("button");
+        tile.type = "button";
         tile.className = "month-tile";
         tile.innerHTML = `
-          <div class="month-top">
-            <span class="${numCls}">#${m.num}</span>
-            <span class="${daysCls}">${d} Tage</span>
+          <div class="tile-top">
+            <span class="tile-num ${hideNums ? "masked" : ""}">${pad(m.num)}</span>
+            <span class="tile-days ${cls} ${hideDays ? "masked" : ""}">${d} Tage</span>
           </div>
-          <div class="month-name">${m.name}</div>
-          <div class="month-hint">${m.spot === "Knöchel" ? "Knöchel (31)" : m.spot === "Delle" ? "Delle (30)" : "Februar-Regel"}</div>
-        `;
+          <div class="tile-name">${m.name}</div>
+          <div class="tile-hint">${m.num === 2 ? "Sonderfall" : d === 31 ? "Knöchel" : "Delle"}</div>`;
         tile.addEventListener("click", () => {
-          showToast(`${m.name}: Monat ${m.num} · ${d} Tage – ${m.tip}`);
+          showToast(`${m.name} = Monat ${pad(m.num)} · ${d} Tage. ${m.tip}`);
         });
         grid.appendChild(tile);
       });
+
+      document.getElementById("febStat").textContent = `1 × ${isLeapYear ? 29 : 28}`;
+      document.getElementById("yearDays").textContent = isLeapYear ? "366" : "365";
     }
 
-    function renderKnuckles() {
-      const wrap = document.getElementById("knuckleGrid");
-      const detail = document.getElementById("knuckleDetail");
+    /* ---------- Modul 2 ---------- */
+    function findSlot(monthNum) {
+      for (const hand of HANDS) {
+        const slot = hand.slots.find((s) => s.month === monthNum);
+        if (slot) return { hand, slot };
+      }
+      return null;
+    }
+
+    function renderHands() {
+      const wrap = document.getElementById("hands");
       wrap.innerHTML = "";
 
-      MONTHS.forEach((m, idx) => {
-        const d = getDays(m);
-        const isKnuckle = d === 31;
-        const spot = document.createElement("div");
-        spot.className = "knuckle-spot";
-        spot.innerHTML = `
-          <span class="spot-shape ${isKnuckle ? "spot-knoechel" : "spot-delle"}">
-            ${m.num === 2 ? (isLeapYear ? "29 Tage" : "28 Tage") : isKnuckle ? "Knöchel" : "Delle"}
-          </span>
-          <div class="spot-month">${m.num}. ${m.name}</div>
-          <div class="spot-days">${d} Tage</div>
-        `;
-        spot.addEventListener("click", () => {
-          wrap.querySelectorAll(".knuckle-spot").forEach((el) => el.classList.remove("active-spot"));
-          spot.classList.add("active-spot");
-          detail.innerHTML = `<strong>${m.num}. ${m.name} (${d} Tage):</strong> ${m.hand} – ${m.tip}`;
-        });
-        if (idx === 0) spot.classList.add("active-spot");
-        wrap.appendChild(spot);
-      });
-    }
+      HANDS.forEach((hand) => {
+        const handEl = document.createElement("div");
+        handEl.className = "hand";
+        const row = document.createElement("div");
+        row.className = "hand-row";
 
-    /* Modul 4: Markt-Praxis */
-    const MHD_TASKS = [
-      {
-        scenario: "Wareneingang am 01.04. – Aktionsende nach dem kompletten Monat",
-        question: "Wie viele Tage hat der April insgesamt?",
-        options: ["28 Tage", "30 Tage", "31 Tage"],
-        answer: "30 Tage",
-        explain: "April ist eine Delle (und hat 4 Buchstaben = Monat 4) und hat immer 30 Tage."
-      },
-      {
-        scenario: "MHD-Kontrolle: Artikel läuft am Monatsende von Monat 7 ab",
-        question: "Welcher Monat ist Nummer 7 und wie viele Tage hat er?",
-        options: ["Juni · 30 Tage", "Juli · 31 Tage", "August · 31 Tage"],
-        answer: "Juli · 31 Tage",
-        explain: "Monat 7 ist der Juli – der letzte Knöchel der 1. Runde, also 31 Tage."
-      },
-      {
-        scenario: "Saisonware ab Monat 10 im Markt",
-        question: "Welche Nummer hat der Oktober und wie viele Tage?",
-        options: ["Monat 8 · 31 Tage", "Monat 10 · 31 Tage", "Monat 10 · 30 Tage"],
-        answer: "Monat 10 · 31 Tage",
-        explain: "Oktober ist Monat 10 (nicht 8!) und liegt auf einem Knöchel = 31 Tage."
-      },
-      {
-        scenario: "Sonderprüfung im Februar",
-        question: "Wie viele Tage hat der Februar im Normaljahr?",
-        options: ["28 Tage", "30 Tage", "31 Tage"],
-        answer: "28 Tage",
-        explain: "Der Februar hat im Normaljahr 28 Tage (nur im Schaltjahr 29 Tage)."
-      }
-    ];
-
-    let mhdIdx = 0;
-
-    function renderMhdTask() {
-      const task = MHD_TASKS[mhdIdx % MHD_TASKS.length];
-      document.getElementById("mhdScenario").textContent = task.scenario;
-      document.getElementById("mhdQuestion").textContent = task.question;
-
-      const optBox = document.getElementById("mhdOptions");
-      const fb = document.getElementById("mhdFeedback");
-      fb.className = "feedback-box";
-      fb.textContent = "";
-      optBox.innerHTML = "";
-
-      task.options.forEach((opt) => {
-        const btn = document.createElement("button");
-        btn.type = "button";
-        btn.className = "opt-btn";
-        btn.textContent = opt;
-        btn.addEventListener("click", () => {
-          optBox.querySelectorAll(".opt-btn").forEach((b) => {
-            b.disabled = true;
-            if (b.textContent === task.answer) b.classList.add("correct");
-          });
-          if (opt === task.answer) {
-            fb.className = "feedback-box ok show";
-            fb.textContent = `Richtig! ${task.explain}`;
+        hand.slots.forEach((slot) => {
+          const el = document.createElement("button");
+          el.type = "button";
+          el.className = `slot ${slot.knuckle ? "knuckle" : "dip"}`;
+          if (slot.month) {
+            const m = MONTHS[slot.month - 1];
+            el.textContent = m.short;
+            el.setAttribute("aria-label", `${m.name}: ${slot.where}`);
+            if (slot.month === selectedMonth) el.classList.add("on");
+            el.addEventListener("click", () => selectMonth(slot.month));
           } else {
-            btn.classList.add("wrong");
-            fb.className = "feedback-box err show";
-            fb.textContent = `Nicht ganz (${task.answer}). ${task.explain}`;
+            el.classList.add("unused");
+            el.textContent = "–";
+            el.tabIndex = -1;
+            el.setAttribute("aria-hidden", "true");
           }
+          row.appendChild(el);
         });
-        optBox.appendChild(btn);
+
+        const label = document.createElement("div");
+        label.className = "hand-label";
+        label.textContent = hand.label;
+        handEl.appendChild(row);
+        handEl.appendChild(label);
+        wrap.appendChild(handEl);
       });
     }
 
-    /* Modul 5: Abschluss-Check */
-    const QUIZ_QUESTIONS = [
-      { q: "Welcher Monat hat die Nummer 1?", opts: ["Januar", "Februar", "Dezember"], ans: "Januar", why: "Januar ist der erste Monat im Jahr (Nummer 1)." },
-      { q: "Welche Nummer hat der April?", opts: ["3", "4", "5"], ans: "4", why: "April hat 4 Buchstaben und ist Monat 4." },
-      { q: "Wie viele Tage hat der Juni?", opts: ["30 Tage", "31 Tage", "28 Tage"], ans: "30 Tage", why: "Juni (Monat 6) liegt in einer Delle = 30 Tage." },
-      { q: "Welche zwei Monate hintereinander haben beide 31 Tage?", opts: ["März & April", "Juli & August", "November & Dezember"], ans: "Juli & August", why: "Juli (7) und August (8) sind beide Knöchel-Monate mit je 31 Tagen." },
-      { q: "Welche Nummer hat der Dezember?", opts: ["10", "11", "12"], ans: "12", why: "Das Jahr hat 12 Monate – Dezember ist immer Nummer 12." },
-      { q: "Wie viele Tage hat der November?", opts: ["30 Tage", "31 Tage", "29 Tage"], ans: "30 Tage", why: "November (11) ist eine Delle zwischen Oktober (31) und Dezember (31) = 30 Tage." },
-      { q: "Welcher Monat ist Nummer 6?", opts: ["Mai", "Juni", "Juli"], ans: "Juni", why: "Juni ist Monat 6 (Mitte des Jahres)." },
-      { q: "Wie viele Tage hat der März?", opts: ["30 Tage", "31 Tage", "28 Tage"], ans: "31 Tage", why: "März (3) liegt auf einem Knöchel = 31 Tage." }
-    ];
+    function renderMonthChips() {
+      const box = document.getElementById("monthChips");
+      box.innerHTML = "";
+      MONTHS.forEach((m) => {
+        const chip = document.createElement("button");
+        chip.type = "button";
+        chip.className = "month-chip" + (m.num === selectedMonth ? " on" : "");
+        chip.textContent = `${pad(m.num)} ${m.name}`;
+        chip.setAttribute("aria-pressed", m.num === selectedMonth ? "true" : "false");
+        chip.addEventListener("click", () => {
+          stopAutoPlay();
+          selectMonth(m.num);
+        });
+        box.appendChild(chip);
+      });
+    }
 
-    let qIdx = 0;
-    let score = 0;
-    let answeredCurrent = false;
+    function renderKnuckleDetail() {
+      const m = MONTHS[selectedMonth - 1];
+      const d = getDays(m);
+      const { hand, slot } = findSlot(m.num);
+      let rule;
+      if (m.num === 2) {
+        rule = `Delle – aber Februar ist die Ausnahme: <strong>${d} Tage</strong>${isLeapYear ? " (Schaltjahr)" : " (im Schaltjahr 29)"}.`;
+      } else if (slot.knuckle) {
+        rule = `Knöchel → <strong>31 Tage</strong>.`;
+      } else {
+        rule = `Delle → <strong>30 Tage</strong>.`;
+      }
+      document.getElementById("knuckleDetail").innerHTML = `
+        <div class="detail-title">${pad(m.num)} · ${m.name}</div>
+        <div><strong>${hand.label}:</strong> ${slot.where}. ${rule}</div>`;
+    }
 
-    function renderQuizQuestion() {
-      answeredCurrent = false;
-      document.getElementById("nextQuizBtn").style.display = "none";
-      const fb = document.getElementById("quizFeedback");
-      fb.className = "feedback-box";
-      fb.textContent = "";
+    function selectMonth(num) {
+      selectedMonth = num;
+      renderHands();
+      renderMonthChips();
+      renderKnuckleDetail();
+    }
 
-      if (qIdx >= QUIZ_QUESTIONS.length) {
-        document.getElementById("quizCounter").textContent = "Fertig!";
-        document.getElementById("quizQuestion").textContent = "";
-        document.getElementById("quizOptions").innerHTML = "";
-        const cert = document.getElementById("certificateBox");
-        cert.style.display = "block";
-        document.getElementById("finalScoreText").textContent = `${score} von ${QUIZ_QUESTIONS.length} Punkten`;
-        document.getElementById("finalComment").textContent =
-          score >= 7
-            ? "Stark gemacht, Tyler! Monatsnummern und Tagesanzahlen sitzen."
-            : "Guter Anfang, Tyler! Geh noch kurz durch die Knöchel-Regel oder starte den Test neu.";
+    function stepMonth(delta) {
+      selectMonth(((selectedMonth - 1 + delta + 12) % 12) + 1);
+    }
+
+    function stopAutoPlay() {
+      if (!autoPlayTimer) return;
+      clearInterval(autoPlayTimer);
+      autoPlayTimer = null;
+      document.getElementById("autoPlayBtn").textContent = "▶ Automatisch durchgehen";
+    }
+
+    function toggleAutoPlay() {
+      if (autoPlayTimer) {
+        stopAutoPlay();
         return;
       }
+      selectMonth(1);
+      document.getElementById("autoPlayBtn").textContent = "■ Stopp";
+      autoPlayTimer = setInterval(() => {
+        if (selectedMonth === 12) {
+          stopAutoPlay();
+          return;
+        }
+        stepMonth(1);
+      }, 1600);
+    }
 
-      document.getElementById("certificateBox").style.display = "none";
-      const item = QUIZ_QUESTIONS[qIdx];
-      document.getElementById("quizCounter").textContent = `Frage ${qIdx + 1} von ${QUIZ_QUESTIONS.length}`;
-      document.getElementById("quizQuestion").textContent = item.q;
-
-      const optBox = document.getElementById("quizOptions");
-      optBox.innerHTML = "";
-
-      item.opts.forEach((opt) => {
-        const btn = document.createElement("button");
-        btn.type = "button";
-        btn.className = "opt-btn";
-        btn.textContent = opt;
-        btn.addEventListener("click", () => {
-          if (answeredCurrent) return;
-          answeredCurrent = true;
-
-          optBox.querySelectorAll(".opt-btn").forEach((b) => {
-            b.disabled = true;
-            if (b.textContent === item.ans) b.classList.add("correct");
-          });
-
-          if (opt === item.ans) {
-            score += 1;
-            fb.className = "feedback-box ok show";
-            fb.textContent = `Richtig! ${item.why}`;
-          } else {
-            btn.classList.add("wrong");
-            fb.className = "feedback-box err show";
-            fb.textContent = `Knapp daneben (${item.ans}). ${item.why}`;
-          }
-          document.getElementById("nextQuizBtn").style.display = "inline-flex";
-        });
-        optBox.appendChild(btn);
+    /* ---------- Modul 3 ---------- */
+    function renderTimeline() {
+      const box = document.getElementById("timeline");
+      box.innerHTML = "";
+      MONTHS.forEach((m) => {
+        const cell = document.createElement("div");
+        cell.className = "tl-cell" + (m.num % 3 === 0 ? " anchor" : "");
+        cell.innerHTML = `<b>${m.num}</b>${m.short}`;
+        box.appendChild(cell);
       });
     }
 
-    /* Events */
-    document.querySelectorAll(".step-pill").forEach((pill) => {
-      pill.addEventListener("click", () => goToStep(Number(pill.dataset.step)));
-    });
+    /* ---------- Modul 4 ---------- */
+    const PRACTICE = [
+      {
+        tag: "MHD-Kontrolle",
+        date: "MHD 15.09.2027",
+        question: "In welchem Monat läuft der Artikel ab?",
+        options: ["Juli", "August", "September"],
+        answer: "September",
+        explain: "Die Monatszahl steht in der Mitte: 09 = September."
+      },
+      {
+        tag: "Wareneingang",
+        date: "Lieferung 01.04.2027",
+        question: "Wie viele Tage hat dieser Monat?",
+        options: ["28 Tage", "30 Tage", "31 Tage"],
+        answer: "30 Tage",
+        explain: "04 = April. April liegt in einer Delle und steht im Reim: 30 Tage."
+      },
+      {
+        tag: "Aktionszeitraum",
+        date: "Aktion 01.07. bis Monatsende",
+        question: "Welches ist der letzte Aktionstag?",
+        options: ["30.07.", "31.07.", "01.08."],
+        answer: "31.07.",
+        explain: "07 = Juli, ein Knöchel-Monat mit 31 Tagen. Letzter Tag ist der 31.07."
+      },
+      {
+        tag: "Etikett prüfen",
+        date: "MHD 31.06.2027",
+        question: "Was stimmt an diesem Etikett?",
+        options: ["Alles in Ordnung", "Das Datum gibt es nicht", "Gemeint ist der 31. Mai"],
+        answer: "Das Datum gibt es nicht",
+        explain: "06 = Juni hat nur 30 Tage – einen 31.06. gibt es nicht. Fehldruck: Bitte bei deiner Führungskraft melden."
+      },
+      {
+        tag: "MHD-Kontrolle",
+        date: "MHD 10.12.2027",
+        question: "In welchem Monat läuft der Artikel ab?",
+        options: ["Oktober", "November", "Dezember"],
+        answer: "Dezember",
+        explain: "12 = Dezember, der letzte Monat im Jahr."
+      },
+      {
+        tag: "Quartalsende",
+        date: "Monat 09 / Quartalsabschluss",
+        question: "Welches ist der letzte Tag dieses Monats?",
+        options: ["31.08.", "30.09.", "31.09."],
+        answer: "30.09.",
+        explain: "09 = September hat 30 Tage. Einen 31.09. gibt es nicht."
+      },
+      {
+        tag: "MHD-Kontrolle",
+        date: "mindestens haltbar bis Ende: 03.2027",
+        question: "Bis zu welchem Tag ist das Produkt mindestens haltbar?",
+        options: ["01.03.2027", "30.03.2027", "31.03.2027"],
+        answer: "31.03.2027",
+        explain: "„Ende 03.2027“ heißt: bis zum letzten Tag im März. März hat 31 Tage."
+      },
+      {
+        tag: "Schaltjahr",
+        date: "MHD 29.02.2028",
+        question: "Gibt es dieses Datum?",
+        options: ["Ja, 2028 ist ein Schaltjahr", "Nein, Februar hat immer 28 Tage", "Nein, das ist ein Fehldruck"],
+        answer: "Ja, 2028 ist ein Schaltjahr",
+        explain: "2028 ist ein Schaltjahr – dann hat der Februar 29 Tage."
+      },
+      {
+        tag: "Wareneingang",
+        date: "Lieferung 05.10.2027",
+        question: "Welcher Monat ist das?",
+        options: ["August", "Oktober", "November"],
+        answer: "Oktober",
+        explain: "10 = Oktober. Nicht verwirren lassen: „Okto“ klingt nach 8, ist aber Monat 10."
+      }
+    ];
 
-    document.querySelectorAll("[data-next]").forEach((btn) => {
-      btn.addEventListener("click", () => goToStep(Number(btn.dataset.next)));
+    let practiceOrder = shuffle(PRACTICE);
+    let practiceIdx = 0;
+    let practiceDone = 0;
+    let practiceRight = 0;
+
+    function renderOptions(boxId, options, answer, onAnswer) {
+      const box = document.getElementById(boxId);
+      box.innerHTML = "";
+      shuffle(options).forEach((opt) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "opt";
+        btn.textContent = opt;
+        btn.addEventListener("click", () => {
+          box.querySelectorAll(".opt").forEach((b) => {
+            b.disabled = true;
+            if (b.textContent === answer) b.classList.add("correct");
+          });
+          const ok = opt === answer;
+          if (!ok) btn.classList.add("wrong");
+          onAnswer(ok);
+        });
+        box.appendChild(btn);
+      });
+    }
+
+    function showFeedback(id, ok, text) {
+      const fb = document.getElementById(id);
+      fb.className = `feedback show ${ok ? "ok" : "err"}`;
+      fb.textContent = text;
+    }
+
+    function clearFeedback(id) {
+      const fb = document.getElementById(id);
+      fb.className = "feedback";
+      fb.textContent = "";
+    }
+
+    function renderPractice() {
+      const task = practiceOrder[practiceIdx];
+      document.getElementById("practiceCounter").textContent = `Aufgabe ${practiceIdx + 1} von ${practiceOrder.length}`;
+      document.getElementById("practiceScore").textContent = `${practiceRight} von ${practiceDone} richtig`;
+      document.getElementById("practiceTag").textContent = task.tag;
+      document.getElementById("practiceDate").textContent = task.date;
+      document.getElementById("practiceQuestion").textContent = task.question;
+      clearFeedback("practiceFeedback");
+
+      renderOptions("practiceOptions", task.options, task.answer, (ok) => {
+        practiceDone += 1;
+        if (ok) practiceRight += 1;
+        document.getElementById("practiceScore").textContent = `${practiceRight} von ${practiceDone} richtig`;
+        showFeedback("practiceFeedback", ok, ok ? `Richtig! ${task.explain}` : `Nicht ganz – richtig ist: ${task.answer}. ${task.explain}`);
+      });
+    }
+
+    function nextPractice() {
+      practiceIdx += 1;
+      if (practiceIdx >= practiceOrder.length) {
+        showToast(`Runde geschafft: ${practiceRight} von ${practiceDone} richtig. Neue Runde startet.`);
+        practiceOrder = shuffle(PRACTICE);
+        practiceIdx = 0;
+        practiceDone = 0;
+        practiceRight = 0;
+      }
+      renderPractice();
+    }
+
+    /* ---------- Modul 5 ---------- */
+    const QUIZ_POOL = [
+      { q: "Welcher Monat hat die Nummer 01?", opts: ["Januar", "Februar", "Dezember"], ans: "Januar", why: "Januar ist der erste Monat im Jahr." },
+      { q: "Welche Nummer hat der April?", opts: ["03", "04", "05"], ans: "04", why: "Einer nach dem Anker März (3) = April (4)." },
+      { q: "Welcher Monat ist Nummer 09?", opts: ["Juli", "August", "September"], ans: "September", why: "September ist Anker-Monat 9 (Ende 3. Quartal)." },
+      { q: "Welche Nummer hat der Oktober?", opts: ["08", "10", "11"], ans: "10", why: "„Okto“ klingt nach 8 – richtig ist aber 10." },
+      { q: "Welcher Monat ist Nummer 11?", opts: ["Oktober", "November", "Dezember"], ans: "November", why: "Einer vor Dezember (12) = November (11)." },
+      { q: "Welcher Monat ist Nummer 06?", opts: ["Mai", "Juni", "Juli"], ans: "Juni", why: "Juni ist Anker-Monat 6 – die Jahresmitte." },
+      { q: "Wie viele Tage hat der Juni?", opts: ["30 Tage", "31 Tage", "28 Tage"], ans: "30 Tage", why: "Juni liegt in einer Delle und steht im Reim: 30 Tage." },
+      { q: "Wie viele Tage hat der August?", opts: ["30 Tage", "31 Tage", "29 Tage"], ans: "31 Tage", why: "August liegt auf dem rechten Zeigefinger-Knöchel: 31 Tage." },
+      { q: "Wie viele Tage hat der November?", opts: ["30 Tage", "31 Tage", "29 Tage"], ans: "30 Tage", why: "„… April, Juni und November“ – 30 Tage." },
+      { q: "Wie viele Tage hat der Februar im Schaltjahr?", opts: ["28 Tage", "29 Tage", "30 Tage"], ans: "29 Tage", why: "Normal 28, im Schaltjahr 29 Tage." },
+      { q: "Welche zwei Monate direkt hintereinander haben beide 31 Tage?", opts: ["März & April", "Juli & August", "September & Oktober"], ans: "Juli & August", why: "Juli und August liegen auf den beiden Zeigefinger-Knöcheln." },
+      { q: "Wie viele Monate haben 31 Tage?", opts: ["6", "7", "8"], ans: "7", why: "Januar, März, Mai, Juli, August, Oktober, Dezember = 7 Monate." },
+      { q: "Welches Datum gibt es NICHT?", opts: ["31.03.", "31.04.", "31.05."], ans: "31.04.", why: "April (04) hat nur 30 Tage." },
+      { q: "Auf dem Etikett steht 14.03.2027. Welcher Monat ist das?", opts: ["Januar", "März", "Mai"], ans: "März", why: "Die Mitte zählt: 03 = März." },
+      { q: "Welcher Monat kommt direkt nach September?", opts: ["August", "Oktober", "November"], ans: "Oktober", why: "September (9) → Oktober (10)." },
+      { q: "Wie viele Tage hat ein normales Jahr?", opts: ["360", "365", "366"], ans: "365", why: "365 Tage – im Schaltjahr 366." }
+    ];
+
+    const QUIZ_LENGTH = 10;
+    const PASS_MARK = 8;
+
+    let quiz = [];
+    let qIdx = 0;
+    let score = 0;
+    let results = [];
+
+    function startQuiz() {
+      quiz = shuffle(QUIZ_POOL).slice(0, QUIZ_LENGTH);
+      qIdx = 0;
+      score = 0;
+      results = [];
+      document.getElementById("quizArea").hidden = false;
+      document.getElementById("resultArea").hidden = true;
+      renderQuizQuestion();
+    }
+
+    function renderDots() {
+      const box = document.getElementById("quizDots");
+      box.innerHTML = "";
+      quiz.forEach((_, i) => {
+        const dot = document.createElement("span");
+        dot.className = "dot" + (results[i] === true ? " ok" : results[i] === false ? " err" : i === qIdx ? " cur" : "");
+        box.appendChild(dot);
+      });
+    }
+
+    function renderQuizQuestion() {
+      const item = quiz[qIdx];
+      document.getElementById("nextQuizBtn").hidden = true;
+      document.getElementById("quizCounter").textContent = `Frage ${qIdx + 1} von ${quiz.length}`;
+      document.getElementById("quizQuestion").textContent = item.q;
+      clearFeedback("quizFeedback");
+      renderDots();
+
+      renderOptions("quizOptions", item.opts, item.ans, (ok) => {
+        results[qIdx] = ok;
+        if (ok) score += 1;
+        renderDots();
+        showFeedback("quizFeedback", ok, ok ? `Richtig! ${item.why}` : `Leider falsch – richtig ist: ${item.ans}. ${item.why}`);
+        const next = document.getElementById("nextQuizBtn");
+        next.textContent = qIdx === quiz.length - 1 ? "Ergebnis anzeigen →" : "Nächste Frage →";
+        next.hidden = false;
+        next.focus();
+      });
+    }
+
+    function showResult() {
+      const passed = score >= PASS_MARK;
+      document.getElementById("quizArea").hidden = true;
+      document.getElementById("resultArea").hidden = false;
+
+      document.getElementById("scoreBig").textContent = `${score}/${quiz.length}`;
+      document.getElementById("scoreRing").className = `score-ring ${passed ? "pass" : "fail"}`;
+      document.getElementById("resultTitle").textContent = passed ? "Bestanden – stark gemacht, Tyler!" : "Fast geschafft!";
+      document.getElementById("resultText").textContent = passed
+        ? "Monatsnummern und Tage sitzen. Deine Teilnahmebestätigung findest du unten."
+        : `Zum Bestehen brauchst du ${PASS_MARK} von ${quiz.length}. Schau dir die Knöchel-Regel und die Merkhilfen noch einmal an und versuch es dann erneut.`;
+
+      const cert = document.getElementById("certificate");
+      cert.hidden = !passed;
+      if (passed) {
+        document.getElementById("certDate").textContent = new Date().toLocaleDateString("de-DE");
+        document.getElementById("certScore").textContent = `${score} von ${quiz.length} Punkten`;
+        visited.add(4);
+        saveVisited();
+      }
+    }
+
+    /* ---------- Events ---------- */
+    document.querySelectorAll("[data-goto]").forEach((btn) => {
+      btn.addEventListener("click", () => goToStep(Number(btn.dataset.goto)));
     });
 
     document.getElementById("toggleLeapBtn").addEventListener("click", (e) => {
       isLeapYear = !isLeapYear;
-      e.target.textContent = isLeapYear
-        ? "Schaltjahr: AN (Feb = 29)"
-        : "Schaltjahr: AUS (Feb = 28)";
-      renderMonthsGrid();
-      renderKnuckles();
-      showToast(isLeapYear ? "Schaltjahr aktiviert: Februar hat 29 Tage." : "Normaljahr: Februar hat 28 Tage.");
+      e.currentTarget.setAttribute("aria-pressed", String(isLeapYear));
+      e.currentTarget.textContent = isLeapYear ? "Schaltjahr: an" : "Schaltjahr: aus";
+      renderMonthGrid();
+      renderKnuckleDetail();
+      showToast(isLeapYear ? "Schaltjahr: Februar hat 29 Tage, das Jahr 366." : "Normaljahr: Februar hat 28 Tage, das Jahr 365.");
     });
 
     document.getElementById("hideNumsBtn").addEventListener("click", (e) => {
       hideNums = !hideNums;
-      e.target.textContent = hideNums ? "Nummern einblenden" : "Nummern verdecken";
-      renderMonthsGrid();
+      e.currentTarget.setAttribute("aria-pressed", String(hideNums));
+      e.currentTarget.textContent = hideNums ? "Nummern zeigen" : "Nummern verdecken";
+      renderMonthGrid();
     });
 
     document.getElementById("hideDaysBtn").addEventListener("click", (e) => {
       hideDays = !hideDays;
-      e.target.textContent = hideDays ? "Tage einblenden" : "Tage verdecken";
-      renderMonthsGrid();
+      e.currentTarget.setAttribute("aria-pressed", String(hideDays));
+      e.currentTarget.textContent = hideDays ? "Tage zeigen" : "Tage verdecken";
+      renderMonthGrid();
     });
 
-    document.getElementById("nextMhdBtn").addEventListener("click", () => {
-      mhdIdx += 1;
-      renderMhdTask();
-    });
+    document.getElementById("prevMonthBtn").addEventListener("click", () => { stopAutoPlay(); stepMonth(-1); });
+    document.getElementById("nextMonthBtn").addEventListener("click", () => { stopAutoPlay(); stepMonth(1); });
+    document.getElementById("autoPlayBtn").addEventListener("click", toggleAutoPlay);
+
+    document.getElementById("nextPracticeBtn").addEventListener("click", nextPractice);
 
     document.getElementById("nextQuizBtn").addEventListener("click", () => {
+      if (qIdx >= quiz.length - 1) {
+        showResult();
+        return;
+      }
       qIdx += 1;
       renderQuizQuestion();
     });
 
-    document.getElementById("restartQuizBtn").addEventListener("click", () => {
-      qIdx = 0;
-      score = 0;
-      renderQuizQuestion();
+    document.getElementById("restartQuizBtn").addEventListener("click", startQuiz);
+
+    document.getElementById("nameInput").addEventListener("input", (e) => {
+      document.getElementById("certName").textContent = e.target.value.trim() || "Tyler";
     });
 
+    document.getElementById("printBtn").addEventListener("click", () => window.print());
     document.getElementById("shareTopBtn").addEventListener("click", shareTrainingLink);
     document.getElementById("shareCertBtn").addEventListener("click", shareTrainingLink);
 
-    /* Initialisierung */
-    renderMonthsGrid();
-    renderKnuckles();
-    renderMhdTask();
-    renderQuizQuestion();
+    /* ---------- Start ---------- */
+    renderMonthGrid();
+    selectMonth(1);
+    renderTimeline();
+    renderPractice();
+    startQuiz();
+    goToStep(0);
   </script>
 </body>
 </html>
